@@ -3349,17 +3349,23 @@
     "company": "Clara",
     "role": "Product Marketing Specialist, Brasil",
     "date_applied": "2026-11-18",
-    "status": "Candidatado",
+    "status": "Entrevista",
     "status_history": [
       {
         "status": "Candidatado",
         "date": "2026-11-18",
         "source": "mcp"
+      },
+      {
+        "status": "Entrevista",
+        "date": "2026-11-21",
+        "source": "manual",
+        "note": "Entrevista em vídeo assíncrona gravada e enviada na plataforma da Clara."
       }
     ],
-    "notes": "Enviado via Greenhouse com curriculo_en.pdf",
+    "notes": "Enviado via Greenhouse com curriculo_en.pdf | ATUALIZAÇÃO 21/11/2026: entrevista em vídeo assíncrona (perguntas em inglês + follow-up) gravada e enviada.",
     "url": "https://job-boards.greenhouse.io/clara/jobs/5283621007",
-    "current_stage": "Candidatura",
+    "current_stage": "Entrevista em vídeo assíncrona concluída",
     "fit_score": 89,
     "salary_expectation": "R$ 15.000 - R$ 22.000 /mês (a alinhar considerando modelo CLT + ESOP em SP)",
     "good_points": [
@@ -3382,8 +3388,13 @@
       },
       {
         "name": "Triagem (Screening)",
-        "status": "Pendente",
-        "date": ""
+        "status": "Concluído",
+        "date": "2026-11-18"
+      },
+      {
+        "name": "Entrevista em vídeo assíncrona",
+        "status": "Concluído",
+        "date": "2026-11-21"
       },
       {
         "name": "Entrevista de RH",
@@ -3407,17 +3418,23 @@
     "company": "Clara",
     "role": "Sales Enablement Specialist (Especialista em Capacitação de Vendas)",
     "date_applied": "2026-11-18",
-    "status": "Candidatado",
+    "status": "Entrevista",
     "status_history": [
       {
         "status": "Candidatado",
         "date": "2026-11-18",
         "source": "mcp"
+      },
+      {
+        "status": "Entrevista",
+        "date": "2026-11-21",
+        "source": "manual",
+        "note": "Entrevista em vídeo assíncrona gravada e enviada na plataforma da Clara."
       }
     ],
-    "notes": "Enviado via Greenhouse com curriculo_en.pdf (confirmado na tela confirmation)",
+    "notes": "Enviado via Greenhouse com curriculo_en.pdf (confirmado na tela confirmation) | ATUALIZAÇÃO 21/11/2026: entrevista em vídeo assíncrona (perguntas em inglês + follow-up) gravada e enviada.",
     "url": "https://job-boards.greenhouse.io/clara/jobs/5272406007",
-    "current_stage": "Candidatura",
+    "current_stage": "Entrevista em vídeo assíncrona concluída",
     "fit_score": 87,
     "salary_expectation": "R$ 15.000 - R$ 22.000 /mês (a alinhar considerando modelo CLT + ESOP em SP)",
     "good_points": [
@@ -3439,8 +3456,13 @@
       },
       {
         "name": "Triagem (Screening)",
-        "status": "Pendente",
-        "date": ""
+        "status": "Concluído",
+        "date": "2026-11-18"
+      },
+      {
+        "name": "Entrevista em vídeo assíncrona",
+        "status": "Concluído",
+        "date": "2026-11-21"
       },
       {
         "name": "Entrevista de RH",
@@ -3464,17 +3486,23 @@
     "company": "Clara",
     "role": "AI CRM Analyst",
     "date_applied": "2026-11-18",
-    "status": "Candidatado",
+    "status": "Entrevista",
     "status_history": [
       {
         "status": "Candidatado",
         "date": "2026-11-18",
         "source": "mcp"
+      },
+      {
+        "status": "Entrevista",
+        "date": "2026-11-21",
+        "source": "manual",
+        "note": "Entrevista em vídeo assíncrona gravada e enviada na plataforma da Clara."
       }
     ],
-    "notes": "Enviado via Greenhouse com curriculo_en.pdf (confirmado na tela confirmation)",
+    "notes": "Enviado via Greenhouse com curriculo_en.pdf (confirmado na tela confirmation) | ATUALIZAÇÃO 21/11/2026: entrevista em vídeo assíncrona (perguntas em inglês + follow-up) gravada e enviada.",
     "url": "https://job-boards.greenhouse.io/clara/jobs/5283288007",
-    "current_stage": "Candidatura",
+    "current_stage": "Entrevista em vídeo assíncrona concluída",
     "fit_score": 86,
     "salary_expectation": "R$ 15.000 - R$ 22.000 /mês (a alinhar considerando modelo CLT + ESOP)",
     "good_points": [
@@ -3496,8 +3524,13 @@
       },
       {
         "name": "Triagem (Screening)",
-        "status": "Pendente",
-        "date": ""
+        "status": "Concluído",
+        "date": "2026-11-18"
+      },
+      {
+        "name": "Entrevista em vídeo assíncrona",
+        "status": "Concluído",
+        "date": "2026-11-21"
       },
       {
         "name": "Entrevista de RH",
