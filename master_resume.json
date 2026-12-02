@@ -20,6 +20,23 @@
    "tags": [
     "general",
     "marketing",
+    "growth",
+    "automation",
+    "revenue_operations"
+   ],
+   "title": {
+    "pt": "Consultor e Coordenador de Marketing | Estratégia, Growth e Automação com IA",
+    "en": "Marketing Consultant and Coordinator | Strategy, Growth and AI Automation"
+   },
+   "content": {
+    "pt": "Estruturei operações de marketing e crescimento para Wellness Protocol, EBV Imóveis Curitiba, E Prognus e Dra. Milena Miranda. Conduzi estudos de mercado, defini perfis de cliente ideal, posicionei ofertas e coordenei conteúdo, mídia paga e prospecção multicanal. Criei agentes especializados de IA e desenvolvi ou coordenei sites, CRMs, fluxos comerciais e painéis de dados sob medida. Integrei captação, qualificação, propostas e atendimento, incluindo automações de lembretes, recuperação e reagendamento na operação clínica.",
+    "en": "I built marketing and growth operations for Wellness Protocol, EBV Imóveis Curitiba, E Prognus and Dra. Milena Miranda. I conducted market research, defined ideal customer profiles, positioned offers and coordinated content, paid media and outreach across channels. I created specialized AI agents and built or coordinated custom websites, CRMs, sales workflows and dashboards. I connected lead capture, qualification, proposals and customer support, including automated reminders, follow up and rescheduling for the clinic."
+   }
+  },
+  {
+   "tags": [
+    "general",
+    "marketing",
     "product",
     "sales_enablement"
    ],
@@ -41,6 +58,630 @@
   }
  ],
  "work_experience": [
+  {
+   "id": "exp-marketing-growth-portfolio",
+   "company": "Consultor e Coordenador de Marketing | Estratégia, Growth e Automação com IA",
+   "location": {
+    "pt": "",
+    "en": ""
+   },
+   "projects": [
+    {
+     "id": "proj-marketing-wellness-protocol",
+     "name": "Wellness Protocol",
+     "description": {
+      "pt": "Marca de conteúdo e produtos digitais de recuperação e longevidade, com um plano guiado para a rotina em casa e um painel de gestão para espaços de wellness.",
+      "en": "A recovery and longevity brand with editorial content, a guided plan for home routines and an operations dashboard for wellness businesses."
+     },
+     "role": {
+      "pt": "Estratégia de Growth e Operações de Conteúdo",
+      "en": "Growth Strategy and Content Operations"
+     },
+     "dates": {
+      "pt": "",
+      "en": ""
+     },
+     "url": "https://www.instagram.com/wellnessprotocolhub/",
+     "skills": [
+      "Product Lead OS",
+      "Radar ICP",
+      "OpenBot",
+      "Viral Planner 2026",
+      "GA4",
+      "Instagram API"
+     ],
+     "bullets": [
+      {
+       "id": "marketing-wellness-protocol-b01",
+       "tags": [
+        "growth",
+        "icp",
+        "market_sizing"
+       ],
+       "pt": "Estruturou o Radar ICP do Wellness, uma rotina de prospecção entre empresas que pesquisa centros de recuperação, clínicas e spas em fontes públicas, elimina duplicatas e pontua cada negócio pela aderência ao perfil de cliente ideal. O radar organiza os contatos prioritários numa fila de revisão para a abordagem comercial do Kit Operação Wellness.",
+       "en": "Built the Wellness ICP Radar, a business prospecting workflow that researches recovery centers, clinics and spas using public sources, removes duplicates and scores businesses against the ideal customer profile. It queues priority prospects for review before outreach for the Kit Operação Wellness."
+      },
+      {
+       "id": "marketing-wellness-protocol-b02",
+       "tags": [
+        "positioning",
+        "pricing",
+        "product_discovery"
+       ],
+       "pt": "Orientou o reposicionamento do Recovery 21, um programa digital que monta um plano de 21 dias a partir de um questionário sobre sono, horários, trabalho e treino. O plano reúne práticas diárias curtas de sono, luz da manhã, respiração, pausas e movimento, com acesso contínuo para retomar a rotina. Priorizou na bio do Instagram a Vitrine, uma curadoria de equipamentos para sono e recuperação em casa.",
+       "en": "Guided the repositioning of Recovery 21, a digital program that builds a 21 day plan from a questionnaire about sleep, schedules, work and training. The plan combines short daily practices for sleep, morning light, breathing, breaks and movement, with ongoing access to revisit the routine. Prioritized the Vitrine in the Instagram bio, a curated selection of equipment for sleep and recovery at home."
+      },
+      {
+       "id": "marketing-wellness-protocol-b03",
+       "tags": [
+        "content_operations",
+        "ai_agents",
+        "acquisition"
+       ],
+       "pt": "Organizou pesquisa, revisão humana e distribuição de conteúdo com agentes especializados. Coordenou a integração entre o calendário editorial, a publicação no Instagram e a captação por palavra chave.",
+       "en": "Organized content research, human review and distribution with specialized agents. Coordinated the editorial calendar, Instagram publishing and lead capture through keyword responses."
+      },
+      {
+       "id": "marketing-wellness-protocol-b04",
+       "tags": [
+        "product_discovery",
+        "gtm",
+        "market_sizing",
+        "icp"
+       ],
+       "pt": "Usou o Product Lead OS, um copiloto de IA para decisões de produto, como referência na estruturação da prospecção do Wellness. A ferramenta ajuda a validar ideias, planejar lançamentos, priorizar funcionalidades e localizar etapas do funil que perdem usuários. Aplicou TAM, SAM e SOM para estimar o mercado total, o segmento atendível e a parcela que a operação poderia alcançar.",
+       "en": "Used Product Lead OS, an AI copilot for product decisions, as a reference when structuring Wellness prospecting. The tool helps validate ideas, plan launches, prioritize features and identify where users drop out of a funnel. Applied TAM, SAM and SOM to estimate the total market, the addressable segment and the share the business could realistically reach."
+      },
+      {
+       "id": "marketing-wellness-protocol-b05",
+       "tags": [
+        "product_discovery",
+        "positioning",
+        "growth",
+        "acquisition"
+       ],
+       "pt": "Conduziu estudos de mercado e descoberta de produto para posicionar ofertas do Wellness. Estruturou a prospecção do Kit Operação Wellness, um painel para gestores de centros de recuperação, clínicas e estúdios padronizarem a rotina da equipe. O kit reúne listas de abertura e fechamento, fichas de atendimento, controle da água de imersão, acompanhamento após a sessão e uma planilha para estimar o prazo de retorno dos equipamentos.",
+       "en": "Led market research and product discovery to position Wellness offers. Structured prospecting for Kit Operação Wellness, a dashboard for recovery center, clinic and studio managers to standardize team routines. The kit includes opening and closing checklists, intake forms, immersion water maintenance, follow up after sessions and a spreadsheet to estimate equipment payback."
+      },
+      {
+       "id": "marketing-wellness-protocol-b06",
+       "tags": [
+        "outbound",
+        "lead_generation",
+        "sdr",
+        "automation",
+        "results"
+       ],
+       "pt": "Estruturou a operação de prospecção que reuniu 677 perfis únicos em 21 datas de cadastro. Entre 29 de agosto e 10 de novembro de 2026, a operação registrou envios em 23 dias distintos, com envios registrados para 358 contatos no Instagram Direct e 722 emails enviados. No WhatsApp, 16 contatos foram marcados manualmente como abordados.",
+       "en": "Structured a prospecting operation that collected 677 unique profiles across 21 registration dates. From August 29 to November 10, 2026, it logged outreach on 23 distinct days, with recorded Instagram Direct sends to 358 contacts and 722 emails sent. On WhatsApp, 16 contacts were manually marked as contacted.",
+       "portfolio_metric": {
+        "path": [
+         "metrics",
+         "unique_profiles"
+        ],
+        "pt": "perfis únicos no radar de prospecção",
+        "en": "unique profiles in the prospecting radar"
+       },
+       "evidence": {
+        "metrics": {
+         "unique_profiles": 677
+        }
+       }
+      },
+      {
+       "id": "marketing-wellness-protocol-b07",
+       "tags": [
+        "growth",
+        "experimentation",
+        "email",
+        "marketing",
+        "results"
+       ],
+       "pt": "Coordenou a prospecção do Kit Operação Wellness. Em nove lotes de email enviados entre 22 de outubro e 10 de novembro de 2026, a operação registrou 369 disparos, dos quais 329 foram identificados com uma das duas variantes do teste A/B.",
+       "en": "Coordinated prospecting for Kit Operação Wellness. Across nine email batches sent from October 22 to November 10, 2026, the operation logged 369 sends, including 329 tagged with one of two A/B test variants.",
+       "portfolio_metric": {
+        "path": [
+         "metrics",
+         "variant_tagged_sends"
+        ],
+        "pt": "envios com variante A/B identificada",
+        "en": "sends with an identified A/B variant"
+       },
+       "evidence": {
+        "metrics": {
+         "variant_tagged_sends": 329
+        }
+       }
+      },
+      {
+       "id": "marketing-wellness-protocol-b08",
+       "tags": [
+        "sdr",
+        "lifecycle",
+        "discovery",
+        "results"
+       ],
+       "pt": "A operação de prospecção registrou três reuniões agendadas com organizações distintas em setembro de 2026, duas em conversas de email e uma pelo WhatsApp.",
+       "en": "The prospecting operation logged three meetings scheduled with distinct organizations in September 2026, two through email conversations and one through WhatsApp.",
+       "portfolio_metric": {
+        "path": [
+         "metrics",
+         "scheduled_meetings"
+        ],
+        "pt": "reuniões agendadas",
+        "en": "meetings scheduled"
+       },
+       "evidence": {
+        "metrics": {
+         "scheduled_meetings": 3
+        }
+       }
+      }
+     ],
+     "references": {
+      "website": "https://wellness-protocol.com/",
+      "instagram": {
+       "handle": "@wellnessprotocolhub",
+       "url": "https://www.instagram.com/wellnessprotocolhub/"
+      },
+      "resources": [
+       {
+        "name": "Radar ICP",
+        "url": "https://raw.githubusercontent.com/keevinvieeira/product-lead-os/main/skills/icp-prospecting/SKILL.md"
+       },
+       {
+        "name": "Product Lead OS",
+        "url": "https://github.com/keevinvieeira/product-lead-os"
+       },
+       {
+        "name": "Recovery 21",
+        "url": "https://blog.wellness-protocol.com/pre-venda/recovery-21"
+       },
+       {
+        "name": "Kit Operação Wellness",
+        "url": "https://blog.wellness-protocol.com/pre-venda/kit-operacao"
+       },
+       {
+        "name": "Vitrine",
+        "url": "https://wellness-protocol.com/vitrine-equipamentos-recuperacao-fisica-sono-longevidade/"
+       }
+      ]
+     }
+    },
+    {
+     "id": "proj-marketing-ebv-imoveis-curitiba",
+     "name": "EBV Imóveis Curitiba",
+     "description": {
+      "pt": "Imobiliária de Curitiba com catálogo de imóveis, avaliação de mercado e simulador para comparar parcelas e custo do financiamento.",
+      "en": "A Curitiba real estate agency with property listings, market valuations and a simulator that compares mortgage payments and total financing costs."
+     },
+     "role": {
+      "pt": "Marketing Imobiliário e Operações Comerciais",
+      "en": "Real Estate Marketing and Sales Operations"
+     },
+     "dates": {
+      "pt": "",
+      "en": ""
+     },
+     "url": "https://www.instagram.com/ebvimoveiscuritiba/",
+     "skills": [
+      "Instagram Direct",
+      "Meta Conversions API",
+      "Cloudflare Workers",
+      "GitHub",
+      "Viral Planner 2026"
+     ],
+     "bullets": [
+      {
+       "id": "marketing-ebv-imoveis-curitiba-b01",
+       "tags": [
+        "crm",
+        "sales_operations",
+        "lead_qualification"
+       ],
+       "pt": "Coordenou a jornada do anúncio e do Direct ao atendimento comercial, com captação, perguntas de qualificação, registro no funil do CRM e tarefas de acompanhamento.",
+       "en": "Coordinated the journey from ads and Instagram Direct to sales follow up, with lead capture, qualification questions, a CRM pipeline and follow up tasks."
+      },
+      {
+       "id": "marketing-ebv-imoveis-curitiba-b02",
+       "tags": [
+        "content",
+        "video",
+        "analytics"
+       ],
+       "pt": "Estruturou a pauta de imóveis e financiamento e coordenou conteúdo para o simulador que mostra como os sistemas de amortização SAC e Price afetam a primeira parcela, o custo total e o saldo devedor. Coordenou a integração do site ao Pixel da Meta e à API de Conversões para medir a captação.",
+       "en": "Built the editorial calendar for property listings and financing and coordinated content for the simulator, which compares how the SAC and Price repayment methods affect the first payment, total cost and outstanding balance. Coordinated integration of the website with Meta Pixel and the Conversions API to measure lead capture."
+      },
+      {
+       "id": "marketing-ebv-imoveis-curitiba-b03",
+       "tags": [
+        "sales_enablement",
+        "proposals",
+        "crm"
+       ],
+       "pt": "Orientou o fluxo de propostas com ficha preenchida a partir dos dados comerciais e PDF interativo para apoiar a preparação e a revisão de documentos.",
+       "en": "Guided the proposal workflow, using sales data to prefill the proposal form and an interactive PDF to support document preparation and review."
+      },
+      {
+       "id": "marketing-ebv-imoveis-curitiba-b04",
+       "tags": [
+        "sdr",
+        "crm",
+        "instagram",
+        "results"
+       ],
+       "pt": "Coordenou a integração entre o Instagram Direct e o atendimento comercial. De 18 a 30 de novembro de 2026, o fluxo registrou 37 conversas, 71 mensagens recebidas, 103 enviadas e um pedido de visita encaminhado para análise.",
+       "en": "Coordinated the integration between Instagram Direct and sales support. From November 18 to 30, 2026, the workflow logged 37 conversations, 71 inbound messages, 103 outbound messages and one viewing request pending review.",
+       "portfolio_metric": {
+        "path": [
+         "metrics",
+         "conversations"
+        ],
+        "pt": "conversas no Instagram Direct",
+        "en": "Instagram Direct conversations"
+       },
+       "evidence": {
+        "metrics": {
+         "conversations": 37
+        }
+       }
+      },
+      {
+       "id": "marketing-ebv-imoveis-curitiba-b05",
+       "tags": [
+        "online_conversion",
+        "crm",
+        "growth",
+        "results"
+       ],
+       "pt": "Até 30 de novembro de 2026, o simulador da EBV registrou três simulações de financiamento e o site registrou duas avaliações de imóveis. No mesmo recorte, o CRM tinha 17 contatos cadastrados e 12 tarefas de acompanhamento concluídas.",
+       "en": "By November 30, 2026, the EBV website had logged three mortgage simulations and two property valuations. By the same cutoff, the CRM had 17 contacts on file and 12 completed follow up tasks.",
+       "portfolio_metric": {
+        "path": [
+         "metrics",
+         "crm_contacts"
+        ],
+        "pt": "contatos no CRM",
+        "en": "CRM contacts"
+       },
+       "evidence": {
+        "metrics": {
+         "crm_contacts": 17
+        }
+       }
+      }
+     ],
+     "references": {
+      "website": "https://ebvimoveiscuritiba.com.br/",
+      "instagram": {
+       "handle": "@ebvimoveiscuritiba",
+       "url": "https://www.instagram.com/ebvimoveiscuritiba/"
+      },
+      "resources": [
+       {
+        "name": "Simulador de financiamento imobiliário",
+        "url": "https://ebvimoveiscuritiba.com.br/simulador-de-financiamento-imobiliario-curitiba"
+       }
+      ]
+     }
+    },
+    {
+     "id": "proj-marketing-e-prognus",
+     "name": "E Prognus",
+     "description": {
+      "pt": "Consultoria de engenharia elétrica que avalia a viabilidade de carregadores para veículos elétricos em condomínios e oferece laudos técnicos, vistorias e fiscalização de obras.",
+      "en": "An electrical engineering consultancy that evaluates the feasibility of electric vehicle chargers in condominiums and provides technical reports, inspections and construction oversight."
+     },
+     "role": {
+      "pt": "Marketing de Serviços e Operações Comerciais",
+      "en": "Services Marketing and Sales Operations"
+     },
+     "dates": {
+      "pt": "",
+      "en": ""
+     },
+     "url": "https://www.instagram.com/eprognus/",
+     "skills": [
+      "Cloudflare Pages",
+      "Cloudflare KV",
+      "GitHub",
+      "WhatsApp",
+      "Google Flow",
+      "Instagram API"
+     ],
+     "bullets": [
+      {
+       "id": "marketing-e-prognus-b01",
+       "tags": [
+        "positioning",
+        "branding",
+        "website"
+       ],
+       "pt": "Definiu diretrizes de marca e voz para comunicar serviços técnicos. Coordenou a renovação da página inicial e das páginas de serviços, clientes e contato, com prioridade à navegação móvel.",
+       "en": "Set brand and voice guidelines to communicate technical services. Coordinated the redesign of the home, services, clients and contact pages, prioritizing mobile navigation."
+      },
+      {
+       "id": "marketing-e-prognus-b02",
+       "tags": [
+        "crm",
+        "proposals",
+        "online_conversion"
+       ],
+       "pt": "Coordenou a implantação do CRM para celular, conectando a origem dos formulários ao funil comercial e preservando o acesso ao WhatsApp em caso de falha no registro. Estruturou o acompanhamento de propostas por estágio.",
+       "en": "Coordinated the mobile CRM rollout, connecting form attribution to the sales pipeline and keeping WhatsApp available if lead logging failed. Structured proposal tracking by stage."
+      },
+      {
+       "id": "marketing-e-prognus-b03",
+       "tags": [
+        "content",
+        "video",
+        "creative_direction"
+       ],
+       "pt": "Definiu a linha editorial para temas de engenharia e traduziu serviços em conteúdo sobre wallbox, cabos e baterias. Participou diretamente da produção com clipes de IA fornecidos à equipe.",
+       "en": "Set the editorial direction for engineering topics and turned services into content on wallbox chargers, cabling and batteries. Contributed directly to production by supplying AI video clips to the team."
+      },
+      {
+       "id": "marketing-e-prognus-b04",
+       "tags": [
+        "crm",
+        "proposals",
+        "sales_operations",
+        "results"
+       ],
+       "pt": "Coordenou a implantação do CRM móvel, que registrou quatro propostas comerciais entre 11 de novembro e 1 de dezembro de 2026. Na consulta, uma estava aprovada, duas em análise e uma em rascunho.",
+       "en": "Coordinated the rollout of a mobile CRM that recorded four commercial proposals between November 11 and December 1, 2026. At review, one was approved, two were under review and one was in draft.",
+       "portfolio_metric": {
+        "path": [
+         "metrics",
+         "proposals"
+        ],
+        "pt": "propostas registradas",
+        "en": "proposals logged"
+       },
+       "evidence": {
+        "metrics": {
+         "proposals": 4
+        }
+       }
+      }
+     ],
+     "references": {
+      "website": "https://e-prognus.com.br/",
+      "instagram": {
+       "handle": "@eprognus",
+       "url": "https://www.instagram.com/eprognus/"
+      }
+     }
+    },
+    {
+     "id": "proj-marketing-dra-milena-miranda",
+     "name": "Dra. Milena Miranda",
+     "description": {
+      "pt": "Consultório odontológico em Curitiba com serviços de estética e reabilitação oral. A operação digital conecta o primeiro contato pelo WhatsApp ao agendamento, ao histórico comercial no CRM e ao acompanhamento da consulta.",
+      "en": "A Curitiba dental practice providing cosmetic dentistry and oral rehabilitation. Its digital workflow connects the first WhatsApp conversation to scheduling, CRM records and appointment follow up."
+     },
+     "role": {
+      "pt": "Marketing e Operações da Jornada do Paciente",
+      "en": "Marketing and Patient Journey Operations"
+     },
+     "dates": {
+      "pt": "",
+      "en": ""
+     },
+     "url": "https://www.instagram.com/dra.mmiranda/",
+     "skills": [
+      "Hermes",
+      "WhatsApp",
+      "Google Calendar",
+      "GA4",
+      "GTM",
+      "Cloudflare",
+      "GitHub"
+     ],
+     "bullets": [
+      {
+       "id": "marketing-dra-milena-miranda-b01",
+       "tags": [
+        "crm",
+        "healthcare",
+        "patient_journey"
+       ],
+       "pt": "Coordenou a integração do atendimento por IA no WhatsApp com a agenda e o CRM da clínica. Testou o fluxo entre recepção, agenda e funil e definiu a aprovação humana para o envio de orçamentos.",
+       "en": "Coordinated integration of AI support on WhatsApp with the clinic calendar and CRM. Tested the workflow across reception, scheduling and the pipeline, and required human approval before quotes were sent."
+      },
+      {
+       "id": "marketing-dra-milena-miranda-b02",
+       "tags": [
+        "lifecycle",
+        "automation",
+        "healthcare"
+       ],
+       "pt": "Estruturou lembretes, recuperação de contatos e reagendamento na jornada clínica. Definiu que o aviso de 24 horas deve consultar a agenda novamente antes de ser disparado.",
+       "en": "Designed reminders, contact recovery and rescheduling for the patient journey. Specified that the system must recheck the calendar before sending the 24 hour reminder."
+      },
+      {
+       "id": "marketing-dra-milena-miranda-b03",
+       "tags": [
+        "analytics",
+        "acquisition",
+        "digital_marketing"
+       ],
+       "pt": "Coordenou a medição de captação com GA4 e GTM e a integração do formulário ao CRM. Orientou consentimento, indexação e critérios editoriais para os canais digitais da clínica.",
+       "en": "Coordinated acquisition measurement through GA4 and GTM and integrated lead forms with the CRM. Set requirements for consent, indexing and editorial quality across the clinic’s digital channels."
+      },
+      {
+       "id": "marketing-dra-milena-miranda-b04",
+       "tags": [
+        "healthcare",
+        "lifecycle",
+        "automation",
+        "crm",
+        "results"
+       ],
+       "pt": "Coordenou a integração dos lembretes com a agenda e o CRM da clínica. Em novembro de 2026, o fluxo registrou 36 avisos enviados sobre consultas e 26 confirmações. A agenda registrou 55 comparecimentos no mês, ante 46 em outubro.",
+       "en": "Coordinated the integration of reminders with the clinic calendar and CRM. In November 2026, the workflow logged 36 appointment reminders sent and 26 confirmations. The calendar logged 55 attended appointments that month, up from 46 in October.",
+       "portfolio_metric": {
+        "path": [
+         "metrics",
+         "november",
+         "reminders_sent"
+        ],
+        "pt": "avisos sobre consultas em novembro",
+        "en": "appointment reminders in November"
+       },
+       "evidence": {
+        "metrics": {
+         "november": {
+          "reminders_sent": 36
+         }
+        }
+       }
+      }
+     ],
+     "references": {
+      "website": "https://mmiranda.odo.br/",
+      "instagram": {
+       "handle": "@dra.mmiranda",
+       "url": "https://www.instagram.com/dra.mmiranda/"
+      }
+     }
+    }
+   ],
+   "roles": [
+    {
+     "id": "marketing-growth-portfolio-role-01",
+     "title": {
+      "pt": "Consultor e Coordenador de Marketing | Estratégia, Growth e Automação com IA",
+      "en": "Marketing Consultant and Coordinator | Strategy, Growth and AI Automation"
+     },
+     "dates": {
+      "pt": "",
+      "en": ""
+     },
+     "projects": [
+      "Wellness Protocol",
+      "EBV Imóveis Curitiba",
+      "E Prognus",
+      "Dra. Milena Miranda"
+     ]
+    }
+   ],
+   "bullets": [
+    {
+     "id": "marketing-growth-portfolio-b01",
+     "tags": [
+      "marketing",
+      "growth",
+      "ai_agents",
+      "operations"
+     ],
+     "pt": "Estruturou operações de marketing e crescimento para quatro marcas. Criou agentes especializados e orquestrou o trabalho com papéis, entregáveis e etapas de aprovação humana para pesquisa, conteúdo, prospecção e atendimento.",
+     "en": "Built marketing and growth operations for four brands. Created specialized AI agents and coordinated their work with defined roles, deliverables and human review across research, content, prospecting and support."
+    },
+    {
+     "id": "marketing-growth-portfolio-b02",
+     "tags": [
+      "content",
+      "marketing",
+      "instagram",
+      "analytics"
+     ],
+     "pt": "Coordenou iniciativas de conteúdo para Wellness Protocol, EBV Imóveis Curitiba, E Prognus e Dra. Milena Miranda. Somados, os perfis registraram 77.867 visualizações em publicações, Reels e Stories no Instagram de 1 de junho a 30 de novembro de 2026, com 38.585 em novembro.",
+     "en": "Coordinated content initiatives for Wellness Protocol, EBV Imóveis Curitiba, E Prognus and Dra. Milena Miranda. Across the four Instagram accounts, posts, Reels and Stories recorded 77,867 views from June 1 to November 30, 2026, including 38,585 in November.",
+     "portfolio_metric": {
+      "path": [
+       "periods",
+       0,
+       "total"
+      ],
+      "pt": "visualizações no Instagram das quatro marcas",
+      "en": "Instagram views across the four brands"
+     },
+     "evidence": {
+      "periods": [
+       {
+        "total": 77867
+       }
+      ]
+     }
+    },
+    {
+     "id": "marketing-growth-portfolio-b03",
+     "tags": [
+      "gtm",
+      "product_discovery",
+      "market_sizing",
+      "positioning",
+      "pricing"
+     ],
+     "pt": "Conduziu reuniões de descoberta de produto e pesquisas de mercado para definir estratégia de entrada no mercado, perfis de cliente ideal, proposta de valor, identidade e voz de marca, guia de marca, precificação e pacotes de serviços.",
+     "en": "Led product discovery interviews and market research to define market entry strategy, ideal customer profiles, value propositions, brand identity and voice, brand guidelines, pricing and service packages."
+    },
+    {
+     "id": "marketing-growth-portfolio-b04",
+     "tags": [
+      "revops",
+      "crm",
+      "sales_enablement",
+      "automation"
+     ],
+     "pt": "Aplicou Revenue Operations para integrar captação, qualificação, atendimento e propostas. Desenvolveu ou coordenou sites, CRMs e painéis sob medida desde a concepção e estruturou fluxos de CRM para gerar propostas e contratos.",
+     "en": "Applied Revenue Operations to connect lead capture, qualification, support and proposals. Built or coordinated custom websites, CRMs and dashboards from inception and designed CRM workflows for generating proposals and contracts."
+    },
+    {
+     "id": "marketing-growth-portfolio-b05",
+     "tags": [
+      "outbound",
+      "lead_scoring",
+      "ai_agents",
+      "sdr"
+     ],
+     "pt": "Criou agentes SDR e desenhou fluxos de prospecção ativa por Instagram Direct, email e WhatsApp, com qualificação por mensagens, critérios de pontuação de leads e encaminhamento para acompanhamento comercial.",
+     "en": "Created AI sales development agents and designed outbound prospecting across Instagram Direct, email and WhatsApp, with message based qualification, lead scoring criteria and handoff for sales follow up."
+    },
+    {
+     "id": "marketing-growth-portfolio-b06",
+     "tags": [
+      "content",
+      "video",
+      "creative_direction",
+      "ai_tools"
+     ],
+     "pt": "Criou vídeos com formatos voltados à descoberta e usou IA na edição. Aplicou Código Viral e Viral Planner 2026 como referências de produção e coordenou roteiro, revisão visual e publicação.",
+     "en": "Created videos using formats designed for discovery and used AI in editing. Applied Código Viral and Viral Planner 2026 as production references and coordinated scripting, visual review and publishing."
+    },
+    {
+     "id": "marketing-growth-portfolio-b07",
+     "tags": [
+      "analytics",
+      "paid_media",
+      "integrations",
+      "automation"
+     ],
+     "pt": "Coordenou mídia paga e usou Meta Ads via MCP, GA4, GTM e painéis para acompanhar canais digitais. Criou um aplicativo Meta para automatizar publicação e analisar métricas pela API do Instagram.",
+     "en": "Coordinated paid media and used Meta Ads through MCP, GA4, GTM and dashboards to monitor digital channels. Created a Meta app to automate publishing and analyze metrics through the Instagram API."
+    },
+    {
+     "id": "marketing-growth-portfolio-b08",
+     "tags": [
+      "infrastructure",
+      "ai_agents",
+      "systems",
+      "automation"
+     ],
+     "pt": "Estruturou e coordenou componentes de infraestrutura em VPS, Cloudflare e GitHub, com Hermes na operação de agentes e integrações entre sites, CRMs, mensageria e painéis.",
+     "en": "Designed and coordinated infrastructure components across VPS, Cloudflare and GitHub, using Hermes for agent operations and integrations across websites, CRMs, messaging and dashboards."
+    }
+   ],
+   "section_title": {
+    "pt": "Consultor e Coordenador de Marketing | Estratégia, Growth e Automação com IA",
+    "en": "Marketing Consultant and Coordinator | Strategy, Growth and AI Automation"
+   },
+   "section_summary": {
+    "pt": "Estruturei operações de marketing e crescimento para Wellness Protocol, EBV Imóveis Curitiba, E Prognus e Dra. Milena Miranda. Conduzi estudos de mercado, defini perfis de cliente ideal, posicionei ofertas e coordenei conteúdo, mídia paga e prospecção multicanal. Criei agentes especializados de IA e desenvolvi ou coordenei sites, CRMs, fluxos comerciais e painéis de dados sob medida. Integrei captação, qualificação, propostas e atendimento, incluindo automações de lembretes, recuperação e reagendamento na operação clínica.",
+    "en": "I built marketing and growth operations for Wellness Protocol, EBV Imóveis Curitiba, E Prognus and Dra. Milena Miranda. I conducted market research, defined ideal customer profiles, positioned offers and coordinated content, paid media and outreach across channels. I created specialized AI agents and built or coordinated custom websites, CRMs, sales workflows and dashboards. I connected lead capture, qualification, proposals and customer support, including automated reminders, follow up and rescheduling for the clinic."
+   }
+  },
   {
    "id": "exp-ai-builder",
    "company": "AI Builder — Projetos de Produtos",
@@ -2281,6 +2922,35 @@
      "Docker / systemd & GitHub Actions",
      "Alinhamento de IA, Lógica de Abstenção em RAG & AppSec (SAST)"
     ]
+   },
+   {
+    "category": "Estratégia de Growth e Operações",
+    "skills": [
+     "Estratégia de Entrada no Mercado",
+     "Descoberta de Produto",
+     "Dimensionamento de Mercado (TAM, SAM e SOM)",
+     "Pontuação de Leads",
+     "Revenue Operations",
+     "Precificação e Empacotamento de Serviços",
+     "Prospecção Multicanal",
+     "Direção Editorial e Edição de Vídeo com IA"
+    ]
+   },
+   {
+    "category": "Automação de Marketing e Mensuração",
+    "skills": [
+     "Orquestração de Agentes de IA com Aprovação Humana",
+     "Agentes SDR",
+     "GA4",
+     "GTM",
+     "Meta Ads via MCP",
+     "API do Instagram",
+     "Painéis de Dados",
+     "Hermes",
+     "Cloudflare",
+     "GitHub",
+     "VPS"
+    ]
    }
   ],
   "en": [
@@ -2386,6 +3056,35 @@
      "SQL Migrations & IndexedDB (Offline-First PWA)",
      "Docker / systemd & GitHub Actions",
      "AI Alignment, RAG Abstention Logic & AppSec (SAST)"
+    ]
+   },
+   {
+    "category": "Growth Strategy and Operations",
+    "skills": [
+     "Market Entry Strategy",
+     "Product Discovery",
+     "Market Sizing (TAM, SAM and SOM)",
+     "Lead Scoring",
+     "Revenue Operations",
+     "Pricing and Service Packaging",
+     "Multichannel Prospecting",
+     "Editorial Direction and AI Video Editing"
+    ]
+   },
+   {
+    "category": "Marketing Automation and Measurement",
+    "skills": [
+     "AI Agent Orchestration with Human Review",
+     "AI Sales Development Agents",
+     "GA4",
+     "GTM",
+     "Meta Ads via MCP",
+     "Instagram API",
+     "Data Dashboards",
+     "Hermes",
+     "Cloudflare",
+     "GitHub",
+     "VPS"
     ]
    }
   ]

@@ -34,7 +34,7 @@ CATEGORY_TAGS = {
         "ost", "portfolio", "positioning", "pricing", "prd", "product_architecture", "product_feedback",
         "product_strategy", "pwa", "react", "tool_stack", "typescript", "user_interviews", "ux", "ux_ui",
         "frictionless_ux", "voice_of_customer", "web_design", "web_development", "zero_to_one",
-        "product_operations", "ats", "deterministic_ux", "spatial_ui", "interaction_design",
+        "product_operations", "ats", "deterministic_ux", "spatial_ui", "interaction_design", "market_sizing", "website",
     },
     "growth": {
         "ab_testing", "acquisition", "ads", "agency_management", "branding", "content_creation",
@@ -42,25 +42,27 @@ CATEGORY_TAGS = {
         "funnel", "growth", "gtm", "icp", "inbound", "infoproduct", "lead_generation", "local_seo",
         "marketing", "multichannel", "narratives", "packaging", "paid_media", "publishing", "referral",
         "remarketing", "segmentation", "seo", "social_media", "social_selling", "tripwire", "volume",
+        "content", "content_operations", "creative_direction", "digital_marketing", "email",
+        "instagram", "lifecycle", "online_conversion", "video",
     },
     "ai": {
         "ai", "ai_agents", "ai_chat", "ai_implementation", "ai_tooling", "ai_workflows", "automation",
         "chatbots", "llm", "prompt_engineering", "rag", "rapid_prototyping", "research",
         "ai_personalization", "llm_orchestration", "graph_rag", "semantic_search",
-        "skill_transferability", "prompt_governance", "ai_assisted_engineering", "match_engine",
+        "skill_transferability", "prompt_governance", "ai_assisted_engineering", "match_engine", "ai_tools",
     },
     "data": {
         "analytics", "data", "data_strategy", "database", "metrics", "nocodb", "postgresql", "power_bi",
         "realtime_data", "revenue_analytics", "roi", "sql", "supabase", "tracking", "web_scraping",
         "data_architecture", "ssot", "json_schema", "data_governance", "knowledge_graphs",
-        "data_modeling", "graph_theory", "gap_analysis", "funnel_analytics",
+        "data_modeling", "graph_theory", "gap_analysis", "funnel_analytics", "results",
     },
     "sales": {
         "b2b", "b2b_prospecting", "b2b_sales", "build_vs_buy", "business_development",
         "client_consulting", "coaching", "cost_reduction", "crm", "crm_enablement", "high_ticket",
         "lead_qualification", "methodology", "partnerships", "pipeline", "playbooks", "pmm",
         "product_positioning", "revops", "sales", "sales_enablement", "technical_reference",
-        "training", "win_rate",
+        "training", "win_rate", "lead_scoring", "outbound", "proposals", "sales_operations", "sdr",
     },
     "operations": {
         "agile", "backlog", "budget", "cloudflare_pages", "cloudflare_workers", "coordination",
@@ -80,6 +82,14 @@ CATEGORY_TAGS = {
 }
 
 PT_SKILLS = {
+    "ai_tools": "Ferramentas de IA", "content": "Conteúdo", "content_operations": "Operações de Conteúdo",
+    "creative_direction": "Direção Criativa", "digital_marketing": "Marketing Digital", "email": "Email",
+    "instagram": "Instagram", "integrations": "Integra??es", "lead_scoring": "Pontuação de Leads",
+    "lifecycle": "Ciclo de Vida", "market_sizing": "Dimensionamento de Mercado",
+    "online_conversion": "Conversão Digital", "operations": "Operações", "outbound": "Prospecção Ativa",
+    "patient_journey": "Jornada do Paciente", "proposals": "Propostas Comerciais",
+    "results": "Mensuração de Resultados", "sales_operations": "Operações Comerciais", "sdr": "SDR",
+    "systems": "Sistemas", "video": "Vídeo", "website": "Sites",
     "ab_testing": "Testes A/B", "acquisition": "Aquisição", "admin": "Administração",
     "ads": "Anúncios", "agency_management": "Gestão de Agência", "agile": "Métodos Ágeis",
     "ai": "Inteligência Artificial", "ai_implementation": "Implementação de IA",
@@ -178,6 +188,7 @@ PT_SKILLS = {
 }
 
 EN_OVERRIDES = {
+    "ai_tools": "AI Tools", "sdr": "SDR",
     "ab_testing": "A/B Testing", "admin": "Administration", "ai": "Artificial Intelligence",
     "ai_agents": "AI Agents", "ai_alignment": "AI Alignment", "ai_chat": "Conversational AI Chat",
     "ai_governance": "AI Governance", "ai_tooling": "Agentic AI Tooling", "ai_workflows": "AI Workflows",
@@ -302,6 +313,7 @@ def build_graph(master: dict[str, Any]) -> dict[str, Any]:
     skill_companies: dict[str, set[str]] = defaultdict(set)
     skill_evidence: Counter[tuple[str, str]] = Counter()
     skill_functions: dict[str, set[str]] = defaultdict(set)
+    bullet_lookup: dict[tuple[str, int | str], tuple[str, str, str | None, dict[str, Any]]] = {}
 
     def add_node(node: dict[str, Any]) -> None:
         if node["id"] in node_ids:
@@ -325,17 +337,24 @@ def build_graph(master: dict[str, Any]) -> dict[str, Any]:
         company = item["company"]
         company_id = company_ids[company]
         primary_dates = item["roles"][0]["dates"]
+        section_title = item.get("section_title")
         add_node({
             "id": company_id,
             "type": "Company",
-            "labels": {"pt": company, "en": company},
+            "labels": section_title or {"pt": company, "en": company},
+            "is_portfolio": bool(section_title),
+            "descriptions": item.get("section_summary", {}),
             "location": item["location"],
             "dates": primary_dates,
             "size": 1.5,
             "color": "#60a5fa",
             "glow": True,
         })
-        edges.append({"source": "candidate", "target": company_id, "type": "WORKED_AT"})
+        edges.append({
+            "source": "candidate",
+            "target": company_id,
+            "type": "HAS_PORTFOLIO" if section_title else "WORKED_AT",
+        })
 
         # Process Projects if present
         project_role_master_ids = {
@@ -366,6 +385,10 @@ def build_graph(master: dict[str, Any]) -> dict[str, Any]:
                     "labels": {"pt": proj["name"], "en": proj["name"]},
                     "descriptions": proj.get("description", {}),
                     "url": proj.get("url", ""),
+                    "references": proj.get("references", {}),
+                    "project_role": proj.get("role", {}),
+                    "dates": proj.get("dates", {}),
+                    "is_portfolio_project": bool(section_title),
                     "company_id": company_id,
                     "size": 1.1,
                     "color": "#10b981",
@@ -406,8 +429,6 @@ def build_graph(master: dict[str, Any]) -> dict[str, Any]:
                     seen_bullet_ids.add(pb_id)
 
         primary_role_id = f"role-{slug(company)}-1"
-        if "bullet_lookup" not in locals():
-            bullet_lookup: dict[tuple[str, Any], tuple[str, str, str | None, dict[str, Any]]] = {}
 
         for bullet_index, bullet in enumerate(combined_bullets, 1):
             b_id = bullet.get("id", "")
@@ -418,7 +439,7 @@ def build_graph(master: dict[str, Any]) -> dict[str, Any]:
                 current_role_id = role_master_to_node.get(role_master_id, primary_role_id)
             else:
                 current_role_id = primary_role_id
-                current_proj_id = None
+                current_proj_id = proj_master_to_node.get(bullet_to_proj_master.get(b_id, ""))
 
             function_id = f"function-{slug(company)}-{bullet_index}"
             add_node({
@@ -431,6 +452,7 @@ def build_graph(master: dict[str, Any]) -> dict[str, Any]:
                 "descriptions": {"pt": bullet["pt"], "en": bullet["en"]},
                 "company_id": company_id,
                 "role_id": current_role_id,
+                "project_id": current_proj_id,
                 "source": f"master_resume.json:work_experience:{slug(company)}:bullet:{bullet_index}",
                 "size": 0.58,
                 "color": "#22d3ee",
@@ -485,18 +507,38 @@ def build_graph(master: dict[str, Any]) -> dict[str, Any]:
     for item in work:
         company = item["company"]
         company_id = company_ids[company]
-        for metric_index, (bullet_ref, value, name_pt, name_en) in enumerate(METRICS.get(company, []), 1):
+        metric_rows = [
+            (ref, {"pt": value, "en": value.replace(",", ".")}, {"pt": pt, "en": en})
+            for ref, value, pt, en in METRICS.get(company, [])
+        ]
+        if item.get("section_title"):
+            for owner in [item, *item.get("projects", [])]:
+                for result in owner["bullets"]:
+                    metric = result.get("portfolio_metric")
+                    if not metric:
+                        continue
+                    value = result["evidence"]
+                    for key in metric["path"]:
+                        value = value[key]
+                    formatted = f"{value:,}"
+                    metric_rows.append((
+                        result["id"],
+                        {"pt": formatted.replace(",", "."), "en": formatted},
+                        {"pt": metric["pt"], "en": metric["en"]},
+                    ))
+        for metric_index, (bullet_ref, labels, names) in enumerate(metric_rows, 1):
             function_id, current_role_id, current_proj_id, bullet = bullet_lookup[(company, bullet_ref)]
 
             metric_id = f"metric-{slug(company)}-{metric_index}"
             add_node({
                 "id": metric_id,
                 "type": "Metric",
-                "labels": {"pt": value, "en": value.replace(",", ".")},
-                "names": {"pt": name_pt, "en": name_en},
+                "labels": labels,
+                "names": names,
                 "contexts": {"pt": bullet["pt"], "en": bullet["en"]},
                 "company_id": company_id,
                 "role_id": current_role_id,
+                "project_id": current_proj_id,
                 "size": 0.52,
                 "color": "#fbbf24",
             })
@@ -572,7 +614,7 @@ def build_graph(master: dict[str, Any]) -> dict[str, Any]:
             "total_nodes": len(nodes),
             "total_edges": len(edges),
             "total_skills": sum(node["type"] == "Skill" for node in nodes),
-            "total_companies": sum(node["type"] == "Company" for node in nodes),
+            "total_companies": sum(node["type"] == "Company" and not node["is_portfolio"] for node in nodes),
             "total_metrics": sum(node["type"] == "Metric" for node in nodes),
             "total_roles": sum(node["type"] == "Role" for node in nodes),
             "total_functions": sum(node["type"] == "Function" for node in nodes),

@@ -156,6 +156,7 @@
             font-size: 0.72rem;
             transition: 160ms ease;
         }
+        .filter-btn.portfolio-filter { white-space: normal; line-height: 1.35; }
         .filter-btn:hover,
         .filter-btn.active {
             color: #eff6ff;
@@ -315,6 +316,23 @@
             text-transform: uppercase;
             letter-spacing: 0.08em;
         }
+        button.role-item {
+            display: block;
+            width: 100%;
+            text-align: left;
+            color: inherit;
+            font-family: inherit;
+        }
+        #detail-links { display: flex; flex-wrap: wrap; gap: 6px; }
+        #detail-links a {
+            padding: 5px 8px;
+            border: 1px solid rgba(96, 165, 250, 0.35);
+            border-radius: 6px;
+            color: #bfdbfe;
+            font-size: 0.7rem;
+            text-decoration: none;
+        }
+        #detail-links a:hover { border-color: #60a5fa; }
         .role-item,
         .skill-item,
         .metric-item {
@@ -437,7 +455,7 @@
         <aside id="detail-panel" aria-live="polite">
             <div class="detail-header">
                 <div class="detail-header-left">
-                    <button id="detail-back" type="button" aria-label="Voltar" title="Voltar ao item anterior" onclick="navigateBack()">
+                    <button id="detail-back" type="button" aria-label="Voltar" title="Voltar ao item anterior">
                         <span class="back-icon">←</span> <span id="detail-back-text" data-i18n="back">Voltar</span>
                     </button>
                     <h3 id="detail-title"></h3>
@@ -446,6 +464,10 @@
             </div>
             <span class="type-badge" id="detail-type"></span>
             <p id="detail-desc"></p>
+            <section class="detail-section" id="section-links" hidden>
+                <h4 data-i18n="references"></h4>
+                <div id="detail-links"></div>
+            </section>
             <section class="detail-section" id="section-roles">
                 <h4 id="roles-heading" data-i18n="roles"></h4>
                 <div id="detail-roles"></div>
@@ -468,7 +490,9 @@
         const I18N = {
             pt: {
                 pageTitle: 'Kevin Augusto Vieira - Grafo Profissional 3D',
-                subtitle: 'Explore empresas, funções, skills compartilhadas e métricas. Fonte: master_resume.json',
+                subtitle: 'Explore projetos, funções e resultados.',
+                projects: 'Projetos', project: 'Projeto', portfolio: 'Portfólio de marketing',
+                references: 'Referências', website: 'Site', projectLink: 'Link do projeto',
                 skills: 'Skills', companies: 'Empresas', metrics: 'Métricas', roles: 'Cargos', role: 'Cargo', functions: 'Funções',
                 abilities: 'Habilidades', results: 'Resultados', result: 'Resultado',
                 fullView: 'Visão completa', company: 'Empresa', location: 'Localização', period: 'Período',
@@ -483,7 +507,9 @@
             },
             en: {
                 pageTitle: 'Kevin Augusto Vieira - Professional Graph 3D',
-                subtitle: 'Explore companies, functions, shared skills, and metrics. Source: master_resume.json',
+                subtitle: 'Explore projects, functions and outcomes.',
+                projects: 'Projects', project: 'Project', portfolio: 'Marketing portfolio',
+                references: 'References', website: 'Website', projectLink: 'Project link',
                 skills: 'Skills', companies: 'Companies', metrics: 'Metrics', roles: 'Roles', role: 'Role', functions: 'Functions',
                 abilities: 'Skill areas', results: 'Outcomes', result: 'Outcome',
                 fullView: 'Full view', company: 'Company', location: 'Location', period: 'Period',
@@ -544,6 +570,19 @@
         };
 
         function getLinearParent(level, currentId) {
+            const node = getNode(currentId);
+            if (level === 'project') {
+                const company = getNode(node?.company_id);
+                if (company) return { level: 'company', id: company.id, label: nodeLabel(company) };
+            }
+            if (['role', 'function', 'metric'].includes(level)) {
+                const roleProject = level === 'role' && graphData.edges.find(edge =>
+                    edge.type === 'HAS_ROLE' && edge.target === currentId && getNode(edge.source)?.type === 'Project');
+                const project = getNode(node?.project_id || roleProject?.source || navContext.projectId);
+                if (project && project.company_id === node?.company_id) {
+                    return { level: 'project', id: project.id, label: nodeLabel(project) };
+                }
+            }
             if (level === 'metric') {
                 if (navContext.skillId) {
                     const s = getNode(navContext.skillId);
@@ -664,9 +703,7 @@
 
             if (parent.level === 'skill') {
                 focusOnSkill(parent.id);
-            } else if (parent.level === 'function') {
-                focusOnProfessionalNode(parent.id);
-            } else if (parent.level === 'role') {
+            } else if (['function', 'role', 'project'].includes(parent.level)) {
                 focusOnProfessionalNode(parent.id);
             } else if (parent.level === 'company') {
                 focusOnCompany(parent.id);
@@ -1025,6 +1062,7 @@
             if (selectedCompanyId) showCompanyInsights(selectedCompanyId);
             if (selectedSkillId) showSkillInsights(selectedSkillId);
             if (selectedNodeId) showProfessionalNodeInsights(selectedNodeId);
+            updateBackButton();
         }
 
         async function toggleFullscreen() {
@@ -1073,7 +1111,9 @@
                 const button = document.createElement('button');
                 button.type = 'button';
                 button.className = `filter-btn${selectedCompanyId === company.id ? ' active' : ''}`;
+                button.classList.toggle('portfolio-filter', company.is_portfolio);
                 button.textContent = nodeLabel(company);
+                button.title = button.textContent;
                 button.addEventListener('click', () => focusOnCompany(company.id));
                 container.appendChild(button);
             });
@@ -1085,6 +1125,7 @@
             const items = [
                 { label: 'Kevin', color: '#ffffff', type: 'Candidate' },
                 { label: t('company'), color: '#60a5fa', type: 'Company' },
+                { label: t('project'), color: '#10b981', type: 'Project' },
                 { label: t('roles'), color: '#a78bfa', type: 'Role' },
                 { label: t('functions'), color: '#22d3ee', type: 'Function' },
                 { label: t('metrics'), color: '#fbbf24', type: 'Metric' },
@@ -1135,6 +1176,7 @@
             const edgeType = {
                 Candidate: 'WORKED_AT',
                 Company: 'WORKED_AT',
+                Project: 'HAS_PROJECT',
                 Role: 'HAS_ROLE',
                 Function: 'HAS_FUNCTION',
                 Metric: 'HAS_METRIC',
@@ -1211,6 +1253,7 @@
             const companyMesh = nodeMeshes.get(companyId);
             if (!companyMesh) return;
             navContext.companyId = companyId;
+            navContext.projectId = null;
             navContext.roleId = null;
             navContext.functionId = null;
             navContext.skillId = null;
@@ -1253,40 +1296,91 @@
             });
         }
 
+        function relatedNodes(nodeId, type) {
+            return graphData.edges.filter(edge => edge.source === nodeId && edge.type === type)
+                .map(edge => getNode(edge.target)).filter(Boolean);
+        }
+
+        function addDetailItem(container, name, detail, open, result = false) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'role-item clickable';
+            const title = document.createElement('span');
+            title.className = result ? 'metric-value' : 'item-name';
+            title.textContent = name;
+            button.appendChild(title);
+            if (detail) {
+                const description = document.createElement('span');
+                description.className = 'item-meta';
+                description.style.display = 'block';
+                description.textContent = detail;
+                button.appendChild(description);
+            }
+            button.addEventListener('click', open);
+            container.appendChild(button);
+        }
+
+        function renderProjectLinks(node) {
+            const section = document.getElementById('section-links');
+            const container = document.getElementById('detail-links');
+            container.replaceChildren();
+            if (node?.type === 'Project') {
+                const { website, instagram, resources = [] } = node.references || {};
+                const links = [
+                    { name: t('website'), url: website },
+                    { name: instagram?.handle, url: instagram?.url },
+                    ...resources,
+                ];
+                if (!website && !instagram && node.url) links.push({ name: t('projectLink'), url: node.url });
+                for (const { name, url } of links) {
+                    if (!name || !url || !url.startsWith('https://')) continue;
+                    const link = document.createElement('a');
+                    link.textContent = name;
+                    link.href = url;
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                    container.appendChild(link);
+                }
+            }
+            section.hidden = !container.childElementCount;
+        }
+
         function showCompanyInsights(companyId) {
             const company = getNode(companyId);
             if (!company) return;
             const roles = graphData.nodes.filter(node => node.type === 'Role' && node.company_id === companyId);
             const skills = graphData.nodes.filter(node => node.type === 'Skill' && node.companies?.includes(companyId));
-            const metrics = graphData.nodes.filter(node => node.type === 'Metric' && node.company_id === companyId);
+            const projects = relatedNodes(companyId, 'HAS_PROJECT');
+            const metrics = graphData.nodes.filter(node => node.type === 'Metric' && node.company_id === companyId
+                && (!projects.length || !node.project_id));
+            renderProjectLinks();
             const panel = document.getElementById('detail-panel');
             panel.classList.add('visible');
+            panel.scrollTop = 0;
             document.getElementById('section-roles').style.display = '';
             document.getElementById('section-skills').style.display = '';
             document.getElementById('section-metrics').style.display = '';
-            document.getElementById('roles-heading').textContent = t('roles');
+            document.getElementById('roles-heading').textContent = t(projects.length ? 'projects' : 'roles');
             document.getElementById('skills-heading').textContent = t('skills');
             document.getElementById('metrics-heading').textContent = t('metrics');
             document.getElementById('detail-title').textContent = nodeLabel(company);
-            document.getElementById('detail-type').textContent = t('company');
-            document.getElementById('detail-desc').textContent = [
-                `${t('location')}: ${localized(company.location)}`,
-                `${t('period')}: ${localized(company.dates)}`,
+            document.getElementById('detail-type').textContent = t(company.is_portfolio ? 'portfolio' : 'company');
+            document.getElementById('detail-desc').textContent = localized(company.descriptions) || [
+                localized(company.location),
+                !projects.length && localized(company.dates),
                 `${skills.length} ${t('skills').toLocaleLowerCase()}`,
-                `${metrics.length} ${t('metrics').toLocaleLowerCase()}`,
-            ].join(' • ');
+            ].filter(Boolean).join(' • ');
+            document.getElementById('section-metrics').style.display = metrics.length ? '' : 'none';
 
             const rolesDiv = document.getElementById('detail-roles');
             rolesDiv.innerHTML = '';
-            roles.forEach(role => {
-                const item = document.createElement('div');
-                item.className = 'role-item clickable';
-                item.innerHTML = `<div class="item-name"></div><div class="item-meta"></div>`;
-                item.querySelector('.item-name').textContent = nodeLabel(role);
-                item.querySelector('.item-meta').textContent = localized(role.dates);
-                item.addEventListener('click', () => focusOnProfessionalNode(role.id));
-                rolesDiv.appendChild(item);
-            });
+            if (projects.length) {
+                projects.forEach(project => addDetailItem(rolesDiv, nodeLabel(project), localized(project.descriptions),
+                    () => focusOnProfessionalNode(project.id)));
+            } else {
+                roles.forEach(role => addDetailItem(rolesDiv, nodeLabel(role), localized(role.dates),
+                    () => focusOnProfessionalNode(role.id)));
+            }
 
             const skillsDiv = document.getElementById('detail-skills');
             skillsDiv.innerHTML = '';
@@ -1416,10 +1510,12 @@
         }
 
         function showSkillInsights(skillId) {
+            renderProjectLinks();
             const skill = getNode(skillId);
             if (!skill) return;
             const panel = document.getElementById('detail-panel');
             panel.classList.add('visible');
+            panel.scrollTop = 0;
             document.getElementById('section-roles').style.display = 'none';
             document.getElementById('section-skills').style.display = '';
             document.getElementById('section-metrics').style.display = 'none';
@@ -1464,9 +1560,11 @@
         function focusOnProfessionalNode(nodeId) {
             const node = getNode(nodeId);
             const nodeMesh = nodeMeshes.get(nodeId);
-            if (!node || !nodeMesh || !['Role', 'Function', 'Metric'].includes(node.type)) return;
+            if (!node || !nodeMesh || !['Project', 'Role', 'Function', 'Metric'].includes(node.type)) return;
 
-            if (node.type === 'Role') {
+            if (node.type === 'Project') {
+                navContext = { companyId: node.company_id, projectId: nodeId, activeLevel: 'project' };
+            } else if (node.type === 'Role') {
                 navContext.roleId = nodeId;
                 navContext.companyId = node.company_id || navContext.companyId;
                 navContext.functionId = null;
@@ -1511,7 +1609,11 @@
 
             const relatedIds = new Set(['candidate', node.id]);
             if (node.company_id) relatedIds.add(node.company_id);
-            if (node.type === 'Role') {
+            if (node.type === 'Project') {
+                for (const relation of ['HAS_ROLE', 'HAS_FUNCTION', 'HAS_METRIC']) {
+                    relatedNodes(node.id, relation).forEach(item => relatedIds.add(item.id));
+                }
+            } else if (node.type === 'Role') {
                 const functions = graphData.nodes.filter(item => item.type === 'Function' && item.role_id === node.id);
                 functions.forEach(item => relatedIds.add(item.id));
                 skillsForFunctions(functions.map(item => item.id)).forEach(item => relatedIds.add(item.id));
@@ -1545,6 +1647,7 @@
         function showProfessionalNodeInsights(nodeId) {
             const node = getNode(nodeId);
             if (!node) return;
+            renderProjectLinks(node);
             const company = getNode(node.company_id);
             const panel = document.getElementById('detail-panel');
             const rolesSection = document.getElementById('section-roles');
@@ -1554,14 +1657,42 @@
             const skillsDiv = document.getElementById('detail-skills');
             const metricsDiv = document.getElementById('detail-metrics');
             panel.classList.add('visible');
+            panel.scrollTop = 0;
             rolesDiv.innerHTML = '';
             skillsDiv.innerHTML = '';
             metricsDiv.innerHTML = '';
 
-            if (node.type === 'Role') {
+            if (node.type === 'Project') {
+                const functions = relatedNodes(node.id, 'HAS_FUNCTION');
+                const metrics = relatedNodes(node.id, 'HAS_METRIC');
+                const roles = relatedNodes(node.id, 'HAS_ROLE');
+                const metricIds = new Set(metrics.map(metric => metric.id));
+                const metricSources = new Set(graphData.edges
+                    .filter(edge => edge.type === 'PRODUCED_METRIC' && metricIds.has(edge.target))
+                    .map(edge => edge.source));
+                const activities = roles.length ? roles : functions.filter(item => !metricSources.has(item.id));
+
+                document.getElementById('detail-title').textContent = nodeLabel(node);
+                document.getElementById('detail-type').textContent = t('project');
+                document.getElementById('detail-desc').textContent = [
+                    localized(node.descriptions), localized(node.project_role), localized(node.dates),
+                ].filter(Boolean).join(' • ');
+                rolesSection.style.display = activities.length ? '' : 'none';
+                skillsSection.style.display = 'none';
+                metricsSection.style.display = metrics.length ? '' : 'none';
+                document.getElementById('roles-heading').textContent = t(roles.length ? 'roles' : 'functions');
+                document.getElementById('metrics-heading').textContent = t('results');
+
+                activities.forEach(item => addDetailItem(rolesDiv, nodeLabel(item),
+                    localized(item.type === 'Role' ? item.dates : item.descriptions),
+                    () => focusOnProfessionalNode(item.id)));
+                metrics.forEach(metric => addDetailItem(metricsDiv,
+                    `${nodeLabel(metric)} · ${localized(metric.names)}`, localized(metric.contexts),
+                    () => focusOnProfessionalNode(metric.id), true));
+            } else if (node.type === 'Role') {
                 const functions = graphData.nodes.filter(item => item.type === 'Function' && item.role_id === node.id);
                 const skills = skillsForFunctions(functions.map(item => item.id));
-                const metrics = graphData.nodes.filter(item => item.type === 'Metric' && item.company_id === node.company_id);
+                const metrics = graphData.nodes.filter(item => item.type === 'Metric' && item.role_id === node.id);
                 document.getElementById('detail-title').textContent = nodeLabel(node);
                 document.getElementById('detail-type').textContent = t('role');
                 document.getElementById('detail-desc').textContent = [
@@ -1667,7 +1798,7 @@
                     focusOnCompany(intersection.object.userData.id);
                 } else if (intersection?.object.userData.type === 'Skill') {
                     focusOnSkill(intersection.object.userData.id);
-                } else if (['Role', 'Function', 'Metric'].includes(intersection?.object.userData.type)) {
+                } else if (['Project', 'Role', 'Function', 'Metric'].includes(intersection?.object.userData.type)) {
                     focusOnProfessionalNode(intersection.object.userData.id);
                 } else if (intersection?.object.userData.type === 'Candidate') {
                     resetFullView();
