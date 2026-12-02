@@ -156,7 +156,6 @@
             font-size: 0.72rem;
             transition: 160ms ease;
         }
-        .filter-btn.portfolio-filter { white-space: normal; line-height: 1.35; }
         .filter-btn:hover,
         .filter-btn.active {
             color: #eff6ff;
@@ -493,6 +492,7 @@
                 subtitle: 'Explore projetos, funções e resultados.',
                 projects: 'Projetos', project: 'Projeto', portfolio: 'Portfólio de marketing',
                 references: 'Referências', website: 'Site', projectLink: 'Link do projeto',
+                options: 'Opções', marketingCoordinator: 'Coordenador de Marketing',
                 skills: 'Skills', companies: 'Empresas', metrics: 'Métricas', roles: 'Cargos', role: 'Cargo', functions: 'Funções',
                 abilities: 'Habilidades', results: 'Resultados', result: 'Resultado',
                 fullView: 'Visão completa', company: 'Empresa', location: 'Localização', period: 'Período',
@@ -510,6 +510,7 @@
                 subtitle: 'Explore projects, functions and outcomes.',
                 projects: 'Projects', project: 'Project', portfolio: 'Marketing portfolio',
                 references: 'References', website: 'Website', projectLink: 'Project link',
+                options: 'Options', marketingCoordinator: 'Marketing Coordinator',
                 skills: 'Skills', companies: 'Companies', metrics: 'Metrics', roles: 'Roles', role: 'Role', functions: 'Functions',
                 abilities: 'Skill areas', results: 'Outcomes', result: 'Outcome',
                 fullView: 'Full view', company: 'Company', location: 'Location', period: 'Period',
@@ -553,6 +554,7 @@
         let selectedSkillId = null;
         let selectedType = null;
         let selectedNodeId = null;
+        let filterReturn = null;
         let clickTimer = null;
         const nodes3D = [];
         const edges3D = [];
@@ -570,6 +572,9 @@
         };
 
         function getLinearParent(level, currentId) {
+            if (filterReturn?.nodeId === currentId) {
+                return { level: 'filter', label: filterLabel(filterReturn.type, filterReturn.category) };
+            }
             const node = getNode(currentId);
             if (level === 'project') {
                 const company = getNode(node?.company_id);
@@ -701,7 +706,11 @@
             const currentId = navContext[navContext.activeLevel + 'Id'] || selectedNodeId || selectedSkillId || selectedCompanyId;
             const parent = getLinearParent(navContext.activeLevel, currentId);
 
-            if (parent.level === 'skill') {
+            if (parent.level === 'filter') {
+                const { type, category } = filterReturn;
+                if (type) selectType(type);
+                else selectCategory(category);
+            } else if (parent.level === 'skill') {
                 focusOnSkill(parent.id);
             } else if (['function', 'role', 'project'].includes(parent.level)) {
                 focusOnProfessionalNode(parent.id);
@@ -839,7 +848,7 @@
                     Skill: node.color || '#38bdf8'
                 };
                 const labelColor = labelColorMap[node.type] || '#bfdbfe';
-                const label = createTextSprite(nodeLabel(node), labelColor);
+                const label = createTextSprite(graphLabel(node), labelColor);
                 label.position.set(0, (node.size || 1) * 0.75 + 0.45, 0);
                 label.visible = node.type === 'Candidate' || node.type === 'Company';
                 label.userData.isNodeLabel = true;
@@ -1055,13 +1064,14 @@
                     Skill: mesh.userData.color || '#38bdf8'
                 };
                 const color = labelColorMap[mesh.userData.type] || '#bfdbfe';
-                replaceTextSprite(mesh, nodeLabel(mesh.userData), color);
+                replaceTextSprite(mesh, graphLabel(mesh.userData), color);
             });
             buildCompanyFilters();
             buildLegend();
             if (selectedCompanyId) showCompanyInsights(selectedCompanyId);
             if (selectedSkillId) showSkillInsights(selectedSkillId);
             if (selectedNodeId) showProfessionalNodeInsights(selectedNodeId);
+            if (selectedCategory || selectedType) showFilterResults();
             updateBackButton();
         }
 
@@ -1097,6 +1107,20 @@
             document.getElementById('stat-results').textContent = stats.total_metrics ?? 0;
         }
 
+        const COMPANY_SHORT_NAMES = {
+            'company-ai-builder-projetos-de-produtos': 'AI Builder',
+            'company-ak-branding-web-design': 'AK Branding',
+            'company-alvesa-transportes-logistica-ltda': 'Alvesa Transportes',
+        };
+
+        function companyShortName(node) {
+            return node.is_portfolio ? t('marketingCoordinator') : COMPANY_SHORT_NAMES[node.id] || nodeLabel(node);
+        }
+
+        function graphLabel(node) {
+            return node.type === 'Company' ? companyShortName(node) : nodeLabel(node);
+        }
+
         function buildCompanyFilters() {
             const container = document.getElementById('company-filters');
             container.innerHTML = '';
@@ -1111,10 +1135,12 @@
                 const button = document.createElement('button');
                 button.type = 'button';
                 button.className = `filter-btn${selectedCompanyId === company.id ? ' active' : ''}`;
-                button.classList.toggle('portfolio-filter', company.is_portfolio);
-                button.textContent = nodeLabel(company);
-                button.title = button.textContent;
-                button.addEventListener('click', () => focusOnCompany(company.id));
+                button.textContent = companyShortName(company);
+                button.title = nodeLabel(company);
+                button.addEventListener('click', () => {
+                    filterReturn = null;
+                    focusOnCompany(company.id);
+                });
                 container.appendChild(button);
             });
         }
@@ -1137,7 +1163,7 @@
             ];
             items.forEach(({ label, color, category, type }) => {
                 const item = document.createElement('div');
-                const active = selectedCategory === category || selectedType === type;
+                const active = category ? selectedCategory === category : selectedType === type;
                 const count = category
                     ? graphData.nodes.filter(node => node.type === 'Skill' && node.category === category).length
                     : graphData.nodes.filter(node => node.type === type).length;
@@ -1160,18 +1186,71 @@
             });
         }
 
+        function filterLabel(type, category) {
+            if (category) return localized(graphData.categories[category]);
+            return {
+                Candidate: nodeLabel(getNode('candidate')), Company: t('companies'), Project: t('projects'),
+                Role: t('roles'), Function: t('functions'), Metric: t('results'),
+            }[type];
+        }
+
+        function showFilterResults() {
+            const type = selectedType;
+            const category = selectedCategory;
+            const nodes = graphData.nodes.filter(node => category
+                ? node.type === 'Skill' && node.category === category
+                : node.type === type);
+            const panel = document.getElementById('detail-panel');
+            const list = document.getElementById('detail-roles');
+            renderProjectLinks();
+            panel.classList.add('visible');
+            panel.scrollTop = 0;
+            document.getElementById('detail-title').textContent = filterLabel(type, category);
+            const badge = document.getElementById('detail-type');
+            badge.textContent = nodes.length;
+            document.getElementById('detail-desc').textContent = '';
+            document.getElementById('roles-heading').textContent = t('options');
+            document.getElementById('section-roles').style.display = '';
+            document.getElementById('section-skills').style.display = 'none';
+            document.getElementById('section-metrics').style.display = 'none';
+            list.replaceChildren();
+
+            const labelFor = node => node.type === 'Metric'
+                ? nodeLabel(node) + ' · ' + localized(node.names)
+                : graphLabel(node);
+            const sortLabel = node => node.type === 'Metric' ? localized(node.names) : labelFor(node);
+            nodes.sort((a, b) => sortLabel(a).localeCompare(sortLabel(b), currentLanguage));
+            for (const node of nodes) {
+                if (node.type === 'Candidate') {
+                    const item = document.createElement('div');
+                    item.className = 'role-item';
+                    item.textContent = nodeLabel(node);
+                    list.appendChild(item);
+                    continue;
+                }
+                const context = getNode(node.project_id) || getNode(node.company_id);
+                addDetailItem(list, labelFor(node), context ? graphLabel(context) : '', () => {
+                    filterReturn = { type, category, nodeId: node.id };
+                    if (node.type === 'Company') focusOnCompany(node.id);
+                    else if (node.type === 'Skill') focusOnSkill(node.id);
+                    else focusOnProfessionalNode(node.id);
+                }, node.type === 'Metric');
+            }
+        }
+
         function selectType(type) {
             if (selectedType === type) {
                 resetFullView();
                 return;
             }
+            filterReturn = null;
+            navContext.activeLevel = 'filter';
             selectedType = type;
             selectedCategory = null;
             selectedCompanyId = null;
             selectedSkillId = null;
             selectedNodeId = null;
             controls.autoRotate = false;
-            document.getElementById('detail-panel').classList.remove('visible');
 
             const edgeType = {
                 Candidate: 'WORKED_AT',
@@ -1204,6 +1283,8 @@
             });
             buildCompanyFilters();
             buildLegend();
+            showFilterResults();
+            updateBackButton();
         }
 
         function selectCategory(category) {
@@ -1211,13 +1292,14 @@
                 resetFullView();
                 return;
             }
+            filterReturn = null;
+            navContext.activeLevel = 'filter';
             selectedCategory = category;
             selectedCompanyId = null;
             selectedSkillId = null;
             selectedType = null;
             selectedNodeId = null;
             controls.autoRotate = false;
-            document.getElementById('detail-panel').classList.remove('visible');
             const skillIds = new Set(
                 graphData.nodes
                     .filter(node => node.type === 'Skill' && node.category === category)
@@ -1247,6 +1329,8 @@
             });
             buildCompanyFilters();
             buildLegend();
+            showFilterResults();
+            updateBackButton();
         }
 
         function focusOnCompany(companyId) {
@@ -1761,6 +1845,7 @@
         }
 
         function resetFullView() {
+            filterReturn = null;
             navContext = {
                 companyId: null,
                 roleId: null,
@@ -1778,7 +1863,7 @@
             controls.target.set(0, 0, 0);
             camera.position.copy(initialCamera);
             nodes3D.forEach(mesh => {
-                setNodeAppearance(mesh, mesh.userData.baseOpacity, 1, false);
+                setNodeAppearance(mesh, mesh.userData.baseOpacity, 1, ['Company', 'Candidate'].includes(mesh.userData.type));
             });
             edges3D.forEach(line => { line.material.opacity = line.userData.baseOpacity; });
             document.getElementById('detail-panel').classList.remove('visible');
